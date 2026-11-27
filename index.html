@@ -143,16 +143,21 @@ const COLORS = {"Basic-Fit": "#F26522", "Clever Fit (BFIT)": "#F59E0B", "LifeFit
 const CHAIN_ORDER = ["Basic-Fit", "Clever Fit (BFIT)", "LifeFit Group", "RSG Group", "all inclusive Fitness", "EASYFITNESS", "FitX", "Kieser", "ACISO / INJOY", "VIVA Fitness", "MC Shape", "Pfitzenmeier / VeniceBeach", "FitSevenEleven", "Fitnessland", "XTRAFIT", "SuperFit"];
 
 const map = L.map('map', { preferCanvas: true, zoomControl: true }).setView([51.16, 10.45], 6);
-const baseLight = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-  attribution: '&copy; OpenStreetMap &copy; CARTO | Destatis Zensus 2022 &amp; VGRdL 2024 | Oakcliff Capital', maxZoom: 18
-}).addTo(map);
-const baseOsm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  attribution: '&copy; OpenStreetMap contributors', maxZoom: 18
+const baseEsri = L.layerGroup([
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri | Destatis Zensus 2022 &amp; VGRdL 2024 | Oakcliff Capital', maxZoom: 16
+  }),
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 16, pane: 'tilePane', zIndex: 250
+  })
+]).addTo(map);
+const baseBkg = L.tileLayer('https://sgx.geodatenzentrum.de/wmts_topplus_open/tile/1.0.0/web_light/default/WEBMERCATOR/{z}/{y}/{x}.png', {
+  attribution: '&copy; BKG TopPlusOpen | Destatis Zensus 2022 &amp; VGRdL 2024 | Oakcliff Capital', maxZoom: 18
 });
-const baseEsri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-  attribution: 'Tiles &copy; Esri', maxZoom: 16
+const baseOsm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; OpenStreetMap contributors | Destatis Zensus 2022 &amp; VGRdL 2024 | Oakcliff Capital', maxZoom: 19
 });
-L.control.layers({ 'CARTO Positron (Clean)': baseLight, 'Esri Light Gray': baseEsri, 'OpenStreetMap': baseOsm }, {}, { position: 'topright' }).addTo(map);
+L.control.layers({ 'Clean Light Gray (Esri)': baseEsri, 'Official Germany (BKG TopPlusOpen)': baseBkg, 'OpenStreetMap': baseOsm }, {}, { position: 'topright' }).addTo(map);
 
 const canvasRenderer = L.canvas({ padding: 0.5 });
 const isoRenderer = L.svg({ padding: 0.5 });
